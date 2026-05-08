@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amer Abou Ahmad — Computer Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dim: #B08A3E;
+      --black: #0A0A0A;
+      --black-2: #111111;
+      --black-3: #1A1A1A;
+      --black-4: #242424;
+      --white: #F5F0E8;
+      --white-dim: #C8BFB0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      overflow-x: hidden;
+    }
+
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    .grid-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 0 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 300; letter-spacing: 0.2em;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      color: var(--white); text-decoration: none;
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-toggle {
+      display: none; background: none; border: none;
+      color: var(--gold); cursor: pointer; font-size: 22px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 92vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 2.5rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-label {
+      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .hero-label::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 9vw, 110px);
+      font-weight: 300; line-height: 0.9;
+      color: var(--white); letter-spacing: -0.01em; margin-bottom: 0.5rem;
+    }
+
+    .hero-name span { color: var(--gold); display: block; font-style: italic; font-weight: 300; }
+
+    .hero-title {
+      font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--white-dim); margin: 2rem 0 2.5rem;
+      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+    }
+
+    .dot { width: 3px; height: 3px; background: var(--gold); border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    .hero-summary {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 300; line-height: 1.7;
+      color: var(--white-dim); max-width: 480px; font-style: italic;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 2.5rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 8px 18px; font-size: 10px; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    .hero-stats {
+      position: absolute; right: 2.5rem; bottom: 4rem;
+      display: flex; flex-direction: column; gap: 2rem; text-align: right;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px; font-weight: 300; color: var(--gold); line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--white-dim); margin-top: 4px;
+    }
+
+    .gold-line {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--gold-dim) 30%, var(--gold-dim) 70%, transparent);
+      opacity: 0.4;
+    }
+
+    .hero-ornament {
+      position: absolute; right: 6rem; top: 50%; transform: translateY(-50%);
+      width: 260px; height: 260px; opacity: 0.06;
+      border: 1px solid var(--gold); border-radius: 50%;
+    }
+
+    .hero-ornament::before {
+      content: ''; position: absolute; inset: 20px;
+      border: 1px solid var(--gold); border-radius: 50%;
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative; z-index: 1;
+      padding: 5rem 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .section-header {
+      display: flex; align-items: center; gap: 1.5rem; margin-bottom: 3.5rem;
+    }
+
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; color: var(--gold); letter-spacing: 0.1em; font-style: italic;
+    }
+
+    .section-title {
+      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--white);
+    }
+
+    .section-line { flex: 1; height: 1px; background: rgba(201,168,76,0.15); }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1px;
+      border: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .skill-tag {
+      padding: 14px 16px;
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--white); background: var(--black-2);
+      transition: all 0.3s; cursor: default; border: 1px solid transparent;
+    }
+
+    .skill-tag:hover { color: var(--gold-light); background: var(--black-3); border-color: rgba(201,168,76,0.2); }
+
+    .lang-row { display: flex; gap: 1px; background: rgba(201,168,76,0.1); margin-top: 3rem; }
+
+    .lang-card {
+      flex: 1; background: var(--black-2); padding: 1.5rem 2rem;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    .lang-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--white); font-weight: 400; }
+    .lang-level { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: rgba(201,168,76,0.1);
+    }
+
+    .project-card { background: var(--black-2); padding: 2.5rem; transition: background 0.3s; }
+    .project-card:hover { background: var(--black-3); }
+
+    .project-tag {
+      font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+
+    .project-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400; color: var(--white);
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+
+    .project-desc { font-size: 12px; line-height: 1.8; color: var(--white-dim); letter-spacing: 0.03em; }
+
+    /* EXPERIENCE / EDUCATION */
+    .experience-item {
+      display: grid; grid-template-columns: 180px 1fr; gap: 2rem;
+      padding: 2rem 0; border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .exp-date {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); padding-top: 4px;
+    }
+
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 400; color: var(--white); margin-bottom: 4px;
+    }
+
+    .exp-org {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem;
+    }
+
+    .exp-desc { font-size: 12px; line-height: 1.8; color: var(--white-dim); }
+
+    /* AWARDS */
+    .awards-row { display: flex; gap: 1px; background: rgba(201,168,76,0.1); margin-top: 3rem; }
+
+    .award-card { flex: 1; background: var(--black-2); padding: 2rem; }
+
+    .award-icon {
+      font-size: 28px; margin-bottom: 1rem; color: var(--gold);
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+    }
+
+    .award-name {
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 6px;
+    }
+
+    .award-org { font-size: 11px; color: var(--white-dim); line-height: 1.5; }
+
+    /* COURSES */
+    .courses-block { border: 1px solid rgba(201,168,76,0.15); margin-bottom: 1.5rem; }
+
+    .courses-block-header {
+      padding: 12px 20px;
+      font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .courses-block-header.completed {
+      background: rgba(201,168,76,0.05);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      color: var(--white-dim);
+    }
+
+    .courses-block-header.inprog {
+      background: rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      color: var(--gold);
+    }
+
+    .dot-indicator { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .completed .dot-indicator { background: var(--white-dim); }
+    .inprog .dot-indicator { background: var(--gold); }
+
+    .courses-list { display: grid; grid-template-columns: 1fr 1fr; }
+
+    .course-item {
+      padding: 13px 20px; border-bottom: 1px solid rgba(201,168,76,0.06);
+      font-size: 11px; letter-spacing: 0.06em; color: var(--white);
+      display: flex; align-items: center; gap: 10px; transition: color 0.2s;
+    }
+
+    .course-item:hover { color: var(--gold-light); }
+
+    .course-item::before {
+      content: ''; display: block; width: 3px; height: 3px;
+      background: var(--gold-dim); flex-shrink: 0; border-radius: 50%;
+    }
+
+    .course-item.inprog { color: var(--gold-dim); }
+    .course-item.inprog::before { background: var(--gold); }
+
+    /* INTERESTS */
+    .subsection-title {
+      font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; margin-top: 2.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .subsection-title::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.12); }
+
+    .interests-row { display: flex; flex-wrap: wrap; gap: 1px; background: rgba(201,168,76,0.1); }
+
+    .interest-item {
+      background: var(--black-2); padding: 14px 24px;
+      font-size: 11px; letter-spacing: 0.15em; color: var(--white); text-transform: uppercase;
+    }
+
+    /* CONTACT */
+    .contact-section { text-align: center; padding: 7rem 2.5rem; }
+
+    .contact-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 6vw, 72px); font-weight: 300;
+      color: var(--white); line-height: 1; margin-bottom: 1.5rem; font-style: italic;
+    }
+
+    .contact-sub {
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--white-dim); margin-bottom: 3rem;
+    }
+
+    .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 14px 28px; color: var(--gold); text-decoration: none;
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; transition: all 0.3s;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    .contact-btn:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 2rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px; letter-spacing: 0.2em; color: var(--gold-dim); text-transform: uppercase;
+    }
+
+    .footer-note {
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--white-dim); opacity: 0.8;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-label   { animation: fadeUp 0.7s ease 0.0s both; }
+    .hero-name    { animation: fadeUp 0.7s ease 0.1s both; }
+    .hero-title   { animation: fadeUp 0.7s ease 0.2s both; }
+    .hero-summary { animation: fadeUp 0.7s ease 0.3s both; }
+    .hero-badge   { animation: fadeUp 0.7s ease 0.4s both; }
+    .hero-stats   { animation: fadeUp 0.7s ease 0.35s both; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 1rem; }
+      .nav-links.open {
+        display: flex; position: absolute; top: 60px; left: 0; right: 0;
+        background: rgba(10,10,10,0.97); padding: 1.5rem 2.5rem;
+        border-bottom: 1px solid rgba(201,168,76,0.15);
+      }
+      .nav-toggle { display: block; }
+
+      .hero-stats { display: none; }
+      .hero-ornament { display: none; }
+      .gold-line { display: none; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+      .experience-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .awards-row { flex-direction: column; }
+      .courses-list { grid-template-columns: 1fr; }
+      .lang-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-logo">A · A · A</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <i class="ti ti-menu-2"></i>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-ornament"></div>
+  <div class="gold-line"></div>
+  <div class="hero-label">Computer Engineer — Concordia University</div>
+  <h1 class="hero-name">Amer<br><span>Abou Ahmad</span></h1>
+  <div class="hero-title">
+    Embedded Systems <span class="dot"></span>
+    Low-Level Programming <span class="dot"></span>
+    Digital Systems
+  </div>
+  <p class="hero-summary">Building at the intersection of hardware and software — where silicon meets logic, and precision is everything.</p>
+  <div class="hero-badge"><span>●</span> GPA 3.9 / 4.30 · Dean's List — Winter 2025</div>
+  <div class="hero-stats">
+    <div><div class="stat-num">3.9</div><div class="stat-label">GPA</div></div>
+    <div><div class="stat-num">2+</div><div class="stat-label">Projects</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Skills &amp; Expertise</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-tag">C / C++</div>
+    <div class="skill-tag">ARM Assembly</div>
+    <div class="skill-tag">STM32</div>
+    <div class="skill-tag">Python</div>
+    <div class="skill-tag">Java</div>
+    <div class="skill-tag">Linux</div>
+    <div class="skill-tag">Git</div>
+    <div class="skill-tag">GDB</div>
+    <div class="skill-tag">OpenOCD</div>
+    <div class="skill-tag">GNU Toolchain</div>
+    <div class="skill-tag">Digital Systems</div>
+    <div class="skill-tag">Low-Level Debug</div>
+    <div class="skill-tag">Cortex-M4</div>
+    <div class="skill-tag">Memory Access</div>
+    <div class="skill-tag">OOP Design</div>
+    <div class="skill-tag">IT Support</div>
+  </div>
+  <div class="lang-row">
+    <div class="lang-card"><div class="lang-name">Arabic</div><div class="lang-level">Native</div></div>
+    <div class="lang-card"><div class="lang-name">English</div><div class="lang-level">Fluent</div></div>
+    <div class="lang-card"><div class="lang-name">French</div><div class="lang-level">Intermediate</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Selected Projects</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-tag">Personal · March 2026</div>
+      <h3 class="project-name">ARM Assembly Encryption Engine</h3>
+      <p class="project-desc">Lightweight encryption engine for an STM32 Cortex-M4 in ARM Assembly. Encrypts messages bit-by-bit via XOR with a key using direct memory access. Features a full decryption algorithm and clean macro interface for passing source, destination, key addresses, and message length. Benchmarked against a C implementation for execution speed and code size.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">Academic · November 2025</div>
+      <h3 class="project-name">Geometric Shape Hierarchy Engine</h3>
+      <p class="project-desc">Object-oriented geometric modeling system in C++ with an inheritance-based class hierarchy across Polygon, Quadrilateral, Rectangle, Rhombus, Parallelogram, Trapezoid, and Square. Custom constructors, dynamic memory management, geometric validation, and coordinate-based area, angle, and side-length calculations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Work Experience</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="experience-item" style="border-bottom:none;">
+    <div class="exp-date">Sept 2025 – Present</div>
+    <div>
+      <div class="exp-title">Economics Academic Tutor</div>
+      <div class="exp-org">Concordia University · Study Group Leader · Montreal, QC</div>
+      <p class="exp-desc">Leading study groups and providing academic support in Economics at Concordia University.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">Education</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="experience-item">
+    <div class="exp-date">2024 – Expected 2029</div>
+    <div>
+      <div class="exp-title">BEng, Computer Engineering</div>
+      <div class="exp-org">Concordia University · Montreal, QC</div>
+      <p class="exp-desc">Member of the Institute for Co-operative Education. GPA 3.9/4.30. Dean's List, Winter 2025.</p>
+    </div>
+  </div>
+  <div class="experience-item" style="border-bottom:none;">
+    <div class="exp-date">Grad. June 2024</div>
+    <div>
+      <div class="exp-title">High School Diploma</div>
+      <div class="exp-org">Al Mawakeb School · Dubai, UAE</div>
+      <p class="exp-desc">Graduated with Highest Distinction. GPA 4.07/4.30. Varsity Basketball. 1st place, AlMubarmij Coding &amp; Robotics Competition, advancing to international MakeX competition.</p>
+    </div>
+  </div>
+  <div class="awards-row">
+    <div class="award-card">
+      <div class="award-icon">✦</div>
+      <div class="award-name">Dean's List</div>
+      <div class="award-org">Concordia University<br>Winter 2025</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">◈</div>
+      <div class="award-name">Highest Distinction</div>
+      <div class="award-org">Al Mawakeb School<br>June 2024</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">⬡</div>
+      <div class="award-name">1st Place</div>
+      <div class="award-org">AlMubarmij Coding &amp; Robotics<br>UAE → MakeX International</div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Academic Coursework</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="courses-block">
+    <div class="courses-block-header completed">
+      <span class="dot-indicator"></span> Completed
+    </div>
+    <div class="courses-list">
+      <div class="course-item">Digital System Design I</div>
+      <div class="course-item">Programming Methodology I &amp; II</div>
+      <div class="course-item">Computer Organization &amp; Software</div>
+      <div class="course-item">Basic Circuit Analysis</div>
+      <div class="course-item">Discrete Mathematics</div>
+      <div class="course-item">Ordinary Differential Equations</div>
+      <div class="course-item">Applied Advanced Calculus</div>
+      <div class="course-item">Engineering Management &amp; Economics</div>
+      <div class="course-item">Professional Practice &amp; Responsibility</div>
+      <div class="course-item">Sustainable Development</div>
+    </div>
+  </div>
+
+  <div class="courses-block">
+    <div class="courses-block-header inprog">
+      <span class="dot-indicator"></span> In Progress
+    </div>
+    <div class="courses-list">
+      <div class="course-item inprog">Digital System Design II</div>
+      <div class="course-item inprog">Data Structures &amp; Algorithms</div>
+      <div class="course-item inprog">Probability &amp; Statistics in Engineering</div>
+      <div class="course-item inprog">Impact of Technology on Society</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <span class="section-title">Interests &amp; Beyond</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="subsection-title">Passions</div>
+  <div class="interests-row">
+    <div class="interest-item">Embedded Systems</div>
+    <div class="interest-item">Cybersecurity</div>
+    <div class="interest-item">Computer Hardware</div>
+    <div class="interest-item">Low-Level Programming</div>
+    <div class="interest-item">Digital Systems Design</div>
+    <div class="interest-item">IT</div>
+  </div>
+
+  <div class="subsection-title">Sports</div>
+  <div class="interests-row">
+    <div class="interest-item">Basketball</div>
+    <div class="interest-item">Skating</div>
+    <div class="interest-item">Swimming</div>
+  </div>
+
+  <div class="subsection-title">Reading</div>
+  <div class="interests-row">
+    <div class="interest-item" style="font-size:10px;">Atomic Habits</div>
+    <div class="interest-item" style="font-size:10px;">The Laws of Human Nature</div>
+    <div class="interest-item" style="font-size:10px;">Mastery</div>
+    <div class="interest-item" style="font-size:10px;">1984</div>
+    <div class="interest-item" style="font-size:10px;">Rich Dad Poor Dad</div>
+  </div>
+
+  <div class="subsection-title">Volunteer &amp; Extra-Curricular</div>
+  <div class="interests-row">
+    <div class="interest-item" style="font-size:10px;">DubaiCAN — Plastic Waste Initiative</div>
+    <div class="interest-item" style="font-size:10px;">Al Mawakeb Innovates — Business Plan</div>
+    <div class="interest-item" style="font-size:10px;">Al Mawakeb Basketball Varsity</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section" style="border-top: 1px solid rgba(201,168,76,0.1);">
+  <p class="contact-sub">Get in touch</p>
+  <h2 class="contact-headline">Let's build<br>something real.</h2>
+  <div class="contact-links">
+    <a href="mailto:amerabuahmad@gmail.com" class="contact-btn">
+      <i class="ti ti-mail"></i> amerabuahmad@gmail.com
+    </a>
+    <a href="tel:+15142959409" class="contact-btn">
+      <i class="ti ti-phone"></i> (514) 295-9409
+    </a>
+    <a href="https://linkedin.com/in/amer-abou-ahmad-87a644201" target="_blank" rel="noopener" class="contact-btn">
+      <i class="ti ti-brand-linkedin"></i> LinkedIn
+    </a>
+    <a href="https://github.com/TheDeathShock" target="_blank" rel="noopener" class="contact-btn">
+      <i class="ti ti-brand-github"></i> GitHub
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Amer Abou Ahmad</div>
+  <div class="footer-note">Montreal, QC · Computer Engineering</div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
